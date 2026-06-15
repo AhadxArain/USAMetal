@@ -1,0 +1,319 @@
+body {
+    overflow-x: hidden;
+    background: var(--colorWhite);
+    color: var(--colorInk);
+    font-family: var(--fontBody);
+    font-size: 1rem;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+
+body.menuOpen {
+    overflow: hidden;
+}
+
+::selection {
+    background: var(--colorAccent);
+    color: var(--colorWhite);
+}
+
+.siteContainer {
+    width: min(calc(100% - 3rem), var(--containerWidth));
+    margin-inline: auto;
+}
+
+.section {
+    padding-block: clamp(5.5rem, 8vw, 9.5rem);
+}
+
+.sectionDark {
+    background: var(--colorInk);
+    color: var(--colorWhite);
+}
+
+.sectionSteel {
+    background: var(--colorCloud);
+}
+
+.skipLink {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 9999;
+    padding: 0.8rem 1rem;
+    background: var(--colorAccent);
+    color: var(--colorWhite);
+    transform: translateY(-160%);
+    transition: transform var(--transitionFast);
+}
+
+.skipLink:focus {
+    transform: translateY(0);
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    color: var(--colorSteelLight);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    line-height: 1.3;
+    text-transform: uppercase;
+}
+
+.eyebrow::before {
+    width: 2.25rem;
+    height: 2px;
+    background: var(--colorAccent);
+    content: "";
+}
+
+.eyebrowDark {
+    color: var(--colorSteel);
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--fontDisplay);
+    font-style: normal;
+    text-wrap: balance;
+}
+
+h1 {
+    font-size: clamp(3.8rem, 6.4vw, 7.6rem);
+    font-weight: 600;
+    line-height: 0.92;
+    letter-spacing: -0.055em;
+}
+
+h2 {
+    font-size: clamp(2.9rem, 4.8vw, 5.6rem);
+    font-weight: 600;
+    line-height: 0.96;
+    letter-spacing: -0.045em;
+}
+
+h3 {
+    font-size: clamp(1.4rem, 1.8vw, 2rem);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+}
+
+h1 span,
+h2 span {
+    color: var(--colorAccent);
+}
+
+.button {
+    display: inline-flex;
+    min-height: 3.4rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 0.9rem 1.35rem;
+    border: 1px solid transparent;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.035em;
+    line-height: 1.2;
+    text-align: center;
+    transition: background-color var(--transitionFast), border-color var(--transitionFast), color var(--transitionFast), transform var(--transitionFast);
+}
+
+.button:hover {
+    transform: translateY(-2px);
+}
+
+.button:focus-visible,
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid rgba(232, 91, 42, 0.4);
+    outline-offset: 3px;
+}
+
+.buttonPrimary {
+    background: var(--colorInk);
+    color: var(--colorWhite);
+}
+
+.buttonPrimary:hover {
+    background: var(--colorInkSoft);
+}
+
+.buttonAccent {
+    background: var(--colorAccent);
+    color: var(--colorWhite);
+}
+
+.buttonAccent:hover {
+    background: var(--colorAccentDark);
+}
+
+.buttonGhost {
+    border-color: rgba(255, 255, 255, 0.28);
+    color: var(--colorWhite);
+}
+
+.buttonGhost:hover {
+    border-color: var(--colorWhite);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.buttonGhostLight {
+    border-color: var(--colorBorderLight);
+    color: var(--colorWhite);
+}
+
+.buttonGhostLight:hover {
+    border-color: var(--colorWhite);
+}
+
+.buttonOutline {
+    border-color: var(--colorBorder);
+    color: var(--colorInk);
+}
+
+.buttonOutline:hover {
+    border-color: var(--colorInk);
+}
+
+.textLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 0.35rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.textLink span {
+    transition: transform var(--transitionFast);
+}
+
+.textLink:hover span {
+    transform: translate(0.2rem, -0.2rem);
+}
+
+.sectionHeading {
+    margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.sectionHeading h2,
+.compactHeading h2 {
+    max-width: 14ch;
+    margin-top: 1.4rem;
+}
+
+.sectionHeadingSplit {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(16rem, 0.65fr);
+    align-items: end;
+    gap: 4rem;
+}
+
+.sectionHeadingSplit>p {
+    max-width: 35rem;
+    color: var(--colorSteel);
+}
+
+.compactHeading {
+    margin-bottom: 3.5rem;
+}
+
+.reveal {
+    opacity: 1;
+    transform: none;
+}
+
+.motionReady .reveal {
+    opacity: 0;
+    transition: opacity var(--anim-duration, 600ms) cubic-bezier(0.25, 1, 0.5, 1),
+                transform var(--anim-duration, 600ms) cubic-bezier(0.25, 1, 0.5, 1);
+    will-change: opacity, transform;
+}
+
+/* 1. Fade & slight upward movement */
+.motionReady .reveal.reveal-up {
+    transform: translateY(24px);
+}
+
+/* 2. Fade & slight horizontal movement */
+.motionReady .reveal.reveal-left {
+    transform: translateX(-24px);
+}
+.motionReady .reveal.reveal-right {
+    transform: translateX(24px);
+}
+
+/* 3. Soft scale reveal for images */
+.motionReady .reveal.reveal-image {
+    transform: scale(0.97);
+}
+
+/* Activated State */
+.motionReady .reveal.isVisible {
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+/* Stagger delays */
+.motionReady .reveal-stagger-1 { transition-delay: 80ms; }
+.motionReady .reveal-stagger-2 { transition-delay: 160ms; }
+.motionReady .reveal-stagger-3 { transition-delay: 240ms; }
+.motionReady .reveal-stagger-4 { transition-delay: 320ms; }
+
+/* Mobile transitions */
+@media (max-width: 767px) {
+    .motionReady .reveal {
+        --anim-duration: 500ms;
+    }
+    .motionReady .reveal.reveal-up {
+        transform: translateY(12px);
+    }
+    .motionReady .reveal.reveal-left {
+        transform: translateX(-12px);
+    }
+    .motionReady .reveal.reveal-right {
+        transform: translateX(12px);
+    }
+    .motionReady .reveal.reveal-image {
+        transform: scale(0.99);
+    }
+    .motionReady .reveal-stagger-1 { transition-delay: 50ms; }
+    .motionReady .reveal-stagger-2 { transition-delay: 100ms; }
+    .motionReady .reveal-stagger-3 { transition-delay: 150ms; }
+    .motionReady .reveal-stagger-4 { transition-delay: 200ms; }
+}
+
+/* Reduced Motion Safety */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .motionReady .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+        transition-delay: 0ms !important;
+    }
+}

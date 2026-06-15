@@ -1,0 +1,33 @@
+:root {
+    --fontDisplay: "Inter Tight", sans-serif;
+    --fontBody: "Manrope", sans-serif;
+    --colorInk: #07121f;
+    --colorInkSoft: #102238;
+    --colorSteel: #536578;
+    --colorSteelLight: #a8b3bf;
+    --colorCloud: #edf1f3;
+    --colorWhite: #ffffff;
+    --colorWarm: #f5f1e8;
+    --colorAccent: #e85b2a;
+    --colorAccentDark: #bd3e17;
+    --colorBlue: #2176ae;
+    --colorBorder: rgba(7, 18, 31, 0.14);
+    --colorBorderLight: rgba(255, 255, 255, 0.16);
+    --shadowSmall: 0 12px 32px rgba(7, 18, 31, 0.1);
+    --shadowLarge: 0 32px 80px rgba(7, 18, 31, 0.2);
+    --containerWidth: 1480px;
+    --headerHeight: 84px;
+    --space1: 0.5rem;
+    --space2: 0.75rem;
+    --space3: 1rem;
+    --space4: 1.5rem;
+    --space5: 2rem;
+    --space6: 3rem;
+    --space7: 5.5rem;
+    --space8: 8rem;
+    --radiusSmall: 0.35rem;
+    --radiusMedium: 0.75rem;
+    --radiusLarge: 1.25rem;
+    --transitionFast: 180ms ease;
+    --transitionMedium: 360ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}

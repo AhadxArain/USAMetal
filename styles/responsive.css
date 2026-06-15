@@ -1,0 +1,571 @@
+/* Custom responsiveness overrides */
+
+/* ==========================================================================
+   Tablet & Mobile Shared Rules (Viewport <= 1180px)
+   ========================================================================== */
+@media (max-width: 1180px) {
+    html {
+        scroll-padding-top: calc(var(--headerHeight) + 1rem);
+    }
+
+    .desktopNavigation {
+        display: none;
+    }
+
+    .menuButton {
+        display: block;
+    }
+
+    .mobileNavigation {
+        display: block;
+        z-index: 999;
+    }
+
+    .headerQuote {
+        display: none;
+    }
+
+    .heroTicker {
+        display: none; /* Hide ticker on tablet and mobile */
+    }
+
+    /* Tablet Process Grid (2 columns) */
+    .processTimeline {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .processStep {
+        min-height: auto;
+        padding: 2rem 1.5rem;
+        border-bottom: 1px solid var(--colorBorder);
+        border-right: 1px solid var(--colorBorder);
+    }
+
+    .processStep:nth-child(even) {
+        border-right: none;
+        padding-left: 2rem;
+        padding-right: 0;
+    }
+
+    .processStep:nth-child(odd) {
+        padding-left: 0;
+        padding-right: 2rem;
+    }
+
+    .processStep:nth-child(3),
+    .processStep:nth-child(4) {
+        border-bottom: none;
+    }
+
+    /* Tablet Columns for Structure Selector cards */
+    .structureGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .structureCard {
+        min-height: auto;
+        padding: 2rem 1.5rem;
+    }
+
+    /* Tablet Columns for Footer Link Columns */
+    .footerGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footerBrand {
+        grid-column: 1 / -1;
+    }
+}
+
+/* ==========================================================================
+   Tablet-Specific layout stacks when cramped (Viewport <= 960px)
+   ========================================================================== */
+@media (max-width: 960px) {
+    .heroLayout,
+    .visualStoryLayout,
+    .buildingFeatureLayout,
+    .faqLayout,
+    .quoteLayout,
+    .locationLayout {
+        grid-template-columns: 1fr;
+    }
+
+    .siteContainer {
+        width: min(calc(100% - 3rem), var(--containerWidth));
+    }
+
+    .headerPhone {
+        display: none;
+    }
+
+    .heroVisual {
+        max-width: 46rem;
+        margin-inline: auto;
+        width: 100%;
+    }
+
+    .heroVisualFrame img {
+        aspect-ratio: 4 / 3;
+        object-position: 65% center;
+    }
+
+    .heroIndex {
+        display: none;
+    }
+
+    .visualStoryContent,
+    .advantagesLayout,
+    .reviewsGrid,
+    .projectForm,
+    .locationDetails {
+        max-width: 100%;
+    }
+
+    .advantagesLayout {
+        grid-template-columns: 1fr;
+    }
+
+    .advantageFeature {
+        min-height: auto;
+        padding: 3rem 2rem;
+    }
+
+    .reviewsGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .reviewCardFeatured {
+        grid-row: auto;
+        min-height: auto;
+    }
+
+    .faqIntro h2 {
+        max-width: 100%;
+    }
+}
+
+/* ==========================================================================
+   Mobile-Specific Overrides (Viewport <= 767px)
+   ========================================================================== */
+@media (max-width: 767px) {
+    :root {
+        --headerHeight: 74px;
+        --actionBarHeight: 4.5rem;
+    }
+
+    /* Global Mobile Layout Foundation */
+    body {
+        font-size: 0.95rem; /* ~15px text */
+        line-height: 1.6;
+        padding-bottom: calc(var(--actionBarHeight) + env(safe-area-inset-bottom));
+    }
+
+    .siteContainer {
+        width: min(calc(100% - 2.25rem), var(--containerWidth)); /* 18px page gutter */
+    }
+
+    .section {
+        padding-block: clamp(3.5rem, 7vw, 4.5rem);
+    }
+
+    /* Anchored Section offsets for sticky header */
+    #structures,
+    #advantages,
+    #process,
+    #reviews,
+    #questions,
+    #quote {
+        scroll-margin-top: calc(var(--headerHeight) + 1.25rem);
+    }
+
+    /* Brand Logo / Alignment adjustments */
+    .brandMark {
+        width: 2.65rem;
+        height: 2.65rem;
+    }
+
+    .brandText strong {
+        font-size: 1.15rem;
+    }
+
+    .brandText span {
+        font-size: 0.55rem;
+    }
+
+    /* Hero Layout (Mobile Order & Proportions) */
+    .heroLayout {
+        grid-template-columns: 1fr;
+        padding-top: calc(var(--headerHeight) + 2rem);
+        padding-bottom: 4rem;
+        gap: 2.25rem;
+    }
+
+    .heroDescription {
+        font-size: 0.95rem;
+        margin-top: 1.25rem;
+    }
+
+    .heroActions {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
+        margin-top: 1.75rem;
+    }
+
+    .heroActions .button {
+        width: 100%;
+    }
+
+    .heroTrust {
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
+        margin-top: 2rem;
+        padding-top: 1.25rem;
+    }
+
+    .heroTrust div {
+        grid-template-columns: 3.5rem 1fr;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .heroTrust strong {
+        font-size: 1.25rem;
+    }
+
+    .heroVisualFrame::before {
+        inset: 0.7rem;
+    }
+
+    .heroVisualFrame img {
+        aspect-ratio: 4 / 3;
+        max-height: 430px;
+        object-fit: cover;
+        object-position: 60% center;
+    }
+
+    .heroSpecification {
+        position: relative;
+        inset: auto;
+        padding: 1.25rem 1rem;
+    }
+
+    .heroSpecification>strong {
+        font-size: 1.45rem;
+    }
+
+    .specificationLine {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.35rem;
+        margin-top: 0.75rem;
+    }
+
+    /* Structure Selector Intro & Cards */
+    .sectionHeading {
+        margin-bottom: 2rem;
+    }
+
+    .sectionHeading h2 {
+        font-size: clamp(2.1rem, 7vw, 2.7rem);
+        max-width: 100%;
+        text-wrap: balance;
+    }
+
+    .sectionHeadingSplit {
+        gap: 1rem;
+    }
+
+    .sectionHeadingSplit > p {
+        max-width: 100%;
+        font-size: 0.95rem;
+    }
+
+    .structureGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .structureCard {
+        min-height: auto;
+        padding: 1.25rem 1rem;
+        grid-template-columns: 1.7rem 1fr auto;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .structureArrow {
+        display: block;
+    }
+
+    .structureCardContent strong {
+        font-size: clamp(1.4rem, 5vw, 1.8rem);
+    }
+
+    .structureCardContent>span {
+        font-size: 0.85rem;
+        line-height: 1.4;
+    }
+
+    /* Selected Structure Summary Panel */
+    .selectedStructurePanel {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 1.25rem;
+        padding: 1.75rem 1.5rem;
+        background: var(--colorInk);
+        color: var(--colorWhite);
+        margin-top: 1.5rem;
+        border-left: 6px solid var(--colorAccent);
+        border-right: none;
+        border-top: none;
+        border-bottom: none;
+    }
+
+    .selectedStructurePanel span {
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--colorSteelLight);
+    }
+
+    .selectedStructurePanel strong {
+        font-family: var(--fontDisplay);
+        font-size: clamp(1.5rem, 5vw, 2rem);
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        display: block;
+        color: var(--colorWhite);
+    }
+
+    .selectedStructurePanel a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 3rem;
+        padding: 0.75rem 1.5rem;
+        background: var(--colorAccent);
+        color: var(--colorWhite);
+        font-size: 0.82rem;
+        font-weight: 700;
+        width: 100%;
+        transition: background-color var(--transitionFast), transform var(--transitionFast);
+    }
+
+    .selectedStructurePanel a:hover {
+        background: var(--colorAccentDark);
+        transform: translateY(-2px);
+    }
+
+    /* Visual Story Section */
+    .visualStoryLayout {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .visualStoryPrimary {
+        order: -1;
+    }
+
+    .visualStoryPrimary::before {
+        display: none;
+    }
+
+    .visualStoryPrimary img {
+        aspect-ratio: 4 / 3;
+        max-height: 430px;
+        width: 100%;
+        object-fit: cover;
+    }
+
+    .visualStoryFacts {
+        grid-template-columns: 1fr;
+        gap: 0;
+        margin-top: 2rem;
+    }
+
+    .visualStoryFacts div {
+        border-top: 1px solid var(--colorBorderLight);
+        padding-block: 1rem;
+    }
+
+    /* Advantages Section */
+    .advantagesSupportingImage {
+        height: auto;
+        aspect-ratio: 16 / 9;
+        margin-bottom: 2rem;
+    }
+
+    .advantagesLayout {
+        grid-template-columns: 1fr;
+    }
+
+    .advantageFeature {
+        min-height: auto;
+        padding: 2rem 1.5rem;
+        gap: 2rem;
+    }
+
+    .advantageFeature .advantageIndex {
+        font-size: 3.5rem;
+    }
+
+    .advantageFeature h3 {
+        font-size: clamp(1.8rem, 5vw, 2.4rem);
+    }
+
+    .advantageItem {
+        min-height: auto;
+        padding: 1.5rem;
+        grid-template-columns: 2rem 1fr;
+        gap: 1rem;
+    }
+
+    /* Building Feature Section */
+    .buildingFeatureLayout {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .buildingFeatureVisual {
+        order: 2;
+    }
+
+    .buildingFeatureVisual img {
+        aspect-ratio: 4 / 3;
+        max-height: 430px;
+        width: 100%;
+    }
+
+    /* Process Section Steps (1 column sequence) */
+    .processTimeline {
+        grid-template-columns: 1fr;
+    }
+
+    .processStep {
+        min-height: auto;
+        padding: 1.5rem 0;
+        border-bottom: 1px solid var(--colorBorder);
+        border-right: none;
+    }
+
+    .processStep:last-child {
+        border-bottom: none;
+    }
+
+    .processStep:not(:last-child) {
+        border-right: none;
+        padding-right: 0;
+    }
+
+    .processStep:not(:first-child) {
+        padding-left: 0;
+    }
+
+    .processNumber {
+        font-size: 2.2rem;
+    }
+
+    .processStep div {
+        margin-top: 1rem;
+    }
+
+    /* Reviews Section */
+    .reviewsHeader {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+        display: grid;
+    }
+
+    .reviewsHeader .button {
+        width: 100%;
+    }
+
+    .reviewsGrid {
+        grid-template-columns: 1fr;
+        margin-top: 2rem;
+    }
+
+    .reviewCardFeatured {
+        grid-row: auto;
+    }
+
+    .reviewCard,
+    .reviewCardFeatured {
+        min-height: auto;
+        padding: 1.75rem 1.5rem;
+    }
+
+    .reviewCard blockquote {
+        font-size: clamp(1.35rem, 4.5vw, 1.85rem);
+        margin-block: 1.25rem;
+    }
+
+    /* FAQ Section */
+    .faqLayout {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .faqAnswer {
+        padding: 0 1.5rem 1.5rem 0;
+    }
+
+    /* Quote & Form Section */
+    .quoteLayout {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+
+    .formRow {
+        grid-template-columns: 1fr; /* 1 field per row */
+    }
+
+    .projectForm {
+        padding: 1.5rem 1.25rem;
+        max-width: 100%;
+    }
+
+    .projectForm input,
+    .projectForm select {
+        min-height: 3rem; /* >= 48px height */
+        font-size: 1rem; /* prevent iOS zoom */
+    }
+
+    .projectForm textarea {
+        padding: 0.9rem;
+        font-size: 1rem;
+        min-height: 6.5rem;
+        resize: vertical;
+    }
+
+    /* Fixed Action Bar Clearance globally */
+    .mobileActionBar {
+        display: grid;
+    }
+
+    .siteFooter {
+        padding-bottom: calc(4rem + var(--actionBarHeight) + env(safe-area-inset-bottom));
+    }
+
+    .quoteSection {
+        padding-bottom: calc(4.5rem + var(--actionBarHeight) + env(safe-area-inset-bottom));
+    }
+}
+
+/* Page gutter size adjustment for extra narrow mobile screens */
+@media (max-width: 360px) {
+    .siteContainer {
+        width: min(calc(100% - 1.5rem), var(--containerWidth)); /* 12px page gutter */
+    }
+
+    .projectForm {
+        padding: 1.25rem 0.85rem;
+    }
+
+    .brandText span {
+        display: none;
+    }
+}
